@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+
+# Build bigint library if not already built
+if [ ! -f ./bigint/build/lib/libbigint.a ]; then
+	(cd bigint && make && make install) || exit 1
+fi
+
+# Build NJVM
+echo gcc -g -Wall -std=c99 -pedantic -I./bigint/build/include -L./bigint/build/lib src/njvm.c -lbigint -o njvm
+gcc -g -Wall -std=c99 -pedantic -I./bigint/build/include -L./bigint/build/lib src/njvm.c -lbigint -o njvm
